@@ -15,7 +15,7 @@ function font(n){document.documentElement.style.fontSize=n+'px'}
 font(get('font',17));
 function popup(html,zoom=false){modal.className=zoom?'zoom':'';panel.innerHTML=html;modal.showModal();modal.scrollTop=0}
 $('#close').onclick=()=>modal.close();
-$('#size').onclick=()=>popup('<h2>Reading size</h2><div class="tools">'+[17,20,23].map((n,i)=>'<button data-font="'+n+'" aria-pressed="'+(get('font',17)===n)+'">'+['Standard','Large','Extra large'][i]+'</button>').join('')+'</div><p>Choose a comfortable size for reading the collection.</p><button class="cta" data-install>How to install</button>');
+$('#size').onclick=()=>popup('<h2>Reading size</h2><div class="tools">'+[17,20,23].map((n,i)=>'<button data-font="'+n+'" aria-pressed="'+(get('font',17)===n)+'">'+['Standard','Large','Extra large'][i]+'</button>').join('')+'</div><p>Choose a comfortable size for reading the collection.</p><button class="cta" data-refresh>Refresh app</button><button class="cta" data-install>How to install</button>');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e});
 function install(){if(installer){installer.prompt();installer=null;modal.close();return}
 popup('<h2>Install Heritage</h2><p><b>iPhone or iPad</b><br>Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p><p><b>Android</b><br>Open this page in Chrome. Tap the three dots, then Add to Home screen or Install app.</p><p>On a computer, look for the install option in your browser menu.</p>')}
@@ -36,7 +36,7 @@ function clean(el,file){
  copy.querySelectorAll('button').forEach(b=>b.replaceWith(...b.childNodes));return copy.innerHTML
 }
 async function read(file){
- const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);const res=await fetch(url(file),{signal:ctrl.signal});clearTimeout(timer);if(!res.ok)throw Error(file);
+ const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),12000);const res=await fetch(url(file),{signal:ctrl.signal,cache:'no-store'});clearTimeout(timer);if(!res.ok)throw Error(file);
  const doc=new DOMParser().parseFromString(await res.text(),'text/html');
  const image=e=>{const v=e.querySelector('img')?.getAttribute('src');return v?url(v).replace('https://thumb.wikimedia.org/','https://upload.wikimedia.org/'):''};
  if(file==='journal.html'){
@@ -72,7 +72,7 @@ function feature(){
 }
 function home(){
  const cities=towns.map(t=>{const o=records.get(slug(t)),im=({Florence:byTown(t)[0]?.img,Sheffield:byTown(t)[0]?.img,Tuscumbia:records.get('tuscumbia-railway-depot')?.img,Belgreen:url('images/belgreen-first-day-kaleb-bray.webp')})[t];return '<a class="city" href="'+(o?'#'+o.id:url(communityFile(t)))+'">'+pic(im||o?.img)+t+'</a>'}).join('');
- return '<div class="hero">'+feature()+'</div>'+head('Explore by community')+'<div class="cities">'+cities+'</div>'+head('The Heritage Journal','journal')+list(all().filter(o=>o.type==='Journal').reverse().slice(0,3))+'<div class="homefoot"><a class="cta" href="#share">Share your story</a><button data-install>Install app</button><a href="../">Visit website</a></div><p class="muted">Cover photograph courtesy of the Florence-Lauderdale Public Library. Photographer unknown.</p>'
+ return '<div class="hero">'+feature()+'</div>'+head('Explore by community')+'<div class="cities">'+cities+'</div>'+head('The Heritage Journal','journal')+list(all().filter(o=>o.type==='Journal').reverse().slice(0,3))+'<div class="homefoot"><a class="cta" href="#share">Share your story</a><button data-refresh>Refresh app</button><button data-install>Install app</button><a href="../">Visit website</a></div><p class="muted">Cover photograph courtesy of the Florence-Lauderdale Public Library. Photographer unknown.</p>'
 }
 function archive(){const types=['All','Photographs','Architecture','Documents','Lost landmarks'];return '<h1>Archives</h1><div class="tools">'+types.map(t=>'<button data-filter="'+t+'" aria-pressed="'+(filter===t)+'">'+t+'</button>').join('')+'</div>'+list(all().filter(o=>!['Journal','Communities'].includes(o.type)&&(filter==='All'||filter===o.type||filter==='Photographs'&&o.img&&o.type!=='Documents')))}
 function render(){
@@ -109,7 +109,7 @@ document.addEventListener('click',async e=>{
  if(d.font){font(d.font);save('font',Number(d.font));modal.close()}
  if(d.filter){filter=d.filter;render()}
  if('install' in d)install();
- if('retry' in d)location.reload();
+ if('retry' in d||'refresh' in d){if(!navigator.onLine)return notice('Connect to the internet to refresh');const next=new URL(location.href);next.searchParams.set('refresh',Date.now().toString());location.replace(next.href)}
  if('share' in d){try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);notice('Link copied')}}catch(err){if(err.name!=='AbortError')popup('<h2>Share this link</h2><input readonly value="'+esc(location.href)+'">')}}
 });
 window.onhashchange=()=>{if(ready)render()};
@@ -119,5 +119,10 @@ async function start(){
  for(const o of all()){if(o.type==='Journal'||o.type==='Communities'||o.type==='Documents'||o.source.endsWith('#'+o.id))routes[o.source]=o.id;const temp=document.createElement('template');temp.innerHTML=o.html;o.key=[o.title,o.town,o.date,o.type,temp.content.textContent].join(' ').toLowerCase()}
  ready=true;render()
 }
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notice('Offline reading unavailable'));
+if('serviceWorker' in navigator){
+ const registration=navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{notice('Offline reading unavailable');return null});
+ const checkForUpdate=()=>{if(navigator.onLine)registration.then(r=>r?.update()).catch(()=>{})};
+ checkForUpdate();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkForUpdate()});
+ window.addEventListener('online',checkForUpdate);
+}
 start();
