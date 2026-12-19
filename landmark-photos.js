@@ -68,6 +68,14 @@ const photos = {
     "source": "https://www.loc.gov/resource/hhh.al1051.photos/?sp=50",
     "license": "Public domain (Wikimedia Commons)"
   },
+  "muscle-shoals-howell-graves": {
+    "src": "images/howell-graves-school-kaleb-bray-2026.png",
+    "alt": "Black-and-white architectural drawing of Howell & Graves School, showing its brick exterior, central entrance, and flagpole.",
+    "caption": "Howell & Graves School, Muscle Shoals. Original illustration, 2026 (not a historical photograph).",
+    "credit": "Artwork by Kaleb Bray. Still from the artist's drawing time-lapse.",
+    "source": "images/howell-graves-school-kaleb-bray-2026.png",
+    "license": "Published with the artist's permission"
+  },
   "muscle-shoals-fame": {
     "src": "https://tile.loc.gov/storage-services/service/pnp/highsm/08700/08721v.jpg",
     "alt": "FAME Recording Studios, Muscle Shoals, photographed in 2010.",
