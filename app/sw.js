@@ -1,8 +1,8 @@
-const release='3';
+const release='4';
 const version='nwal-app-'+release;
 const root=new URL('./',self.location.href);
-const shell=['./','index.html','app.js','app.js?v='+release,'style.css','cover.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
-const reading=['journal','architecture','documents','lost-landmarks','muscle-shoals','sheffield','tuscumbia','belgreen'].map(n=>'../'+n+'.html').concat('../images/sheffield-station-dale-proctor-1989.jpg','../images/belgreen-first-day-kaleb-bray.webp','../images/belgreen-graduation-bray-2018.jpg');
+const shell=['./','index.html','app.js','app.js?v='+release,'style.css','style.css?v='+release,'cover.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const reading=['journal','people','architecture','documents','lost-landmarks','muscle-shoals','sheffield','tuscumbia','belgreen'].map(n=>'../'+n+'.html').concat('../images/sheffield-station-dale-proctor-1989.jpg','../images/belgreen-first-day-kaleb-bray.webp','../images/belgreen-graduation-bray-2018.jpg');
 const allowed=new Set([...shell,...reading].map(p=>new URL(p,root).href));
 const appNavigation=u=>u.origin===root.origin&&(u.pathname===root.pathname||u.pathname===root.pathname+'index.html');
 const reloadRequest=p=>new Request(new URL(p,root),{cache:'reload'});
