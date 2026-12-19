@@ -20,7 +20,8 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e
 function install(){if(installer){installer.prompt();installer=null;modal.close();return}
 popup('<h2>Install Heritage</h2><p><b>iPhone or iPad</b><br>Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p><p><b>Android</b><br>Open this page in Chrome. Tap the three dots, then Add to Home screen or Install app.</p><p>On a computer, look for the install option in your browser menu.</p>')}
 const records=new Map(),add=o=>records.set(o.id,o),all=()=>Array.from(records.values());
-const towns=['Florence','Muscle Shoals','Sheffield','Tuscumbia'];
+const towns=['Florence','Muscle Shoals','Sheffield','Tuscumbia','Belgreen'];
+const communityFile=t=>t==='Florence'?'journal.html#florence':slug(t)+'.html';
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 const txt=(el,s)=>el.querySelector(s)?.textContent.trim()||'';
 const cover={id:'downtown',title:'Downtown Florence',type:'Photographs',town:'Florence',date:'Circa 1940s',img:'cover.webp',source:'index.html',html:'<figure><img src="cover.webp" alt="Pedestrians, storefronts and automobiles in downtown Florence"><figcaption>Downtown Florence, circa 1940s. Copy held by the Florence-Lauderdale Public Library. Photographer unknown.</figcaption></figure>'};add(cover);
@@ -70,7 +71,7 @@ function feature(){
  return pic(o.img)+book(o)+'<span class="tag">Featured photograph</span><h1>'+esc(o.title)+'</h1><span>'+esc([o.town!=='Florence'?o.town:'',o.date].filter(Boolean).join(' | '))+'</span><div class="actions"><a class="cta" href="#'+o.id+'">View photo '+icon('next')+'</a>'+(options.length>1?'<button class="arrow" data-step="-1" aria-label="Previous photograph">'+icon('prev')+'</button><button class="arrow" data-step="1" aria-label="Next photograph">'+icon('next')+'</button>':'')+'</div>'
 }
 function home(){
- const cities=towns.map((t,i)=>{const o=records.get(slug(t)),im=[byTown(t)[0]?.img,o?.img,byTown(t)[0]?.img,records.get('tuscumbia-railway-depot')?.img][i];return '<a class="city" href="'+(o?'#'+o.id:url(i===0?'journal.html#florence':slug(t)+'.html'))+'">'+pic(im||o?.img)+t+'</a>'}).join('');
+ const cities=towns.map(t=>{const o=records.get(slug(t)),im=({Florence:byTown(t)[0]?.img,Sheffield:byTown(t)[0]?.img,Tuscumbia:records.get('tuscumbia-railway-depot')?.img,Belgreen:url('images/belgreen-first-day-kaleb-bray.webp')})[t];return '<a class="city" href="'+(o?'#'+o.id:url(communityFile(t)))+'">'+pic(im||o?.img)+t+'</a>'}).join('');
  return '<div class="hero">'+feature()+'</div>'+head('Explore by community')+'<div class="cities">'+cities+'</div>'+head('The Heritage Journal','journal')+list(all().filter(o=>o.type==='Journal').reverse().slice(0,3))+'<div class="homefoot"><a class="cta" href="#share">Share your story</a><button data-install>Install app</button><a href="../">Visit website</a></div><p class="muted">Cover photograph courtesy of the Florence-Lauderdale Public Library. Photographer unknown.</p>'
 }
 function archive(){const types=['All','Photographs','Architecture','Documents','Lost landmarks'];return '<h1>Archives</h1><div class="tools">'+types.map(t=>'<button data-filter="'+t+'" aria-pressed="'+(filter===t)+'">'+t+'</button>').join('')+'</div>'+list(all().filter(o=>!['Journal','Communities'].includes(o.type)&&(filter==='All'||filter===o.type||filter==='Photographs'&&o.img&&o.type!=='Documents')))}
@@ -113,7 +114,7 @@ document.addEventListener('click',async e=>{
 });
 window.onhashchange=()=>{if(ready)render()};
 async function start(){
- const files=['journal','architecture','documents','lost-landmarks','muscle-shoals','sheffield','tuscumbia'];
+ const files=['journal','architecture','documents','lost-landmarks',...towns.filter(t=>t!=='Florence').map(slug)];
  await Promise.all(files.map(f=>read(f+'.html').catch(()=>failures.push(f))));
  for(const o of all()){if(o.type==='Journal'||o.type==='Communities'||o.type==='Documents'||o.source.endsWith('#'+o.id))routes[o.source]=o.id;const temp=document.createElement('template');temp.innerHTML=o.html;o.key=[o.title,o.town,o.date,o.type,temp.content.textContent].join(' ').toLowerCase()}
  ready=true;render()
