@@ -11,6 +11,14 @@ const photos = {
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
+  "florence-methodist": {
+    "src": "images/first-united-methodist-florence-kaleb-bray-2025.jpeg",
+    "alt": "First United Methodist Church in Florence, Alabama, with its columned brick sanctuary and adjoining educational wing.",
+    "caption": "First United Methodist Church in Florence, Alabama, 2025.",
+    "credit": "Photograph by Kaleb Bray.",
+    "source": "images/first-united-methodist-florence-kaleb-bray-2025.jpeg",
+    "license": "Published with the photographer's permission"
+  },
   "florence-wilson-park": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Wilson_Park_Fountain_Night_-_Flickr_-_KE4SFQ.jpg/960px-Wilson_Park_Fountain_Night_-_Flickr_-_KE4SFQ.jpg",
     "alt": "Wilson Park fountain at night, July 22, 2007.",
