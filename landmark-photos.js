@@ -20,13 +20,12 @@ const photos = {
     "license": "Published with the photographer's permission"
   },
   "florence-wilson-park": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Wilson_Park_Fountain_Night_-_Flickr_-_KE4SFQ.jpg/960px-Wilson_Park_Fountain_Night_-_Flickr_-_KE4SFQ.jpg",
-    "alt": "Wilson Park fountain at night, July 22, 2007.",
-    "caption": "Wilson Park fountain at night, July 22, 2007.",
-    "credit": "Kevin Stephenson, Wikimedia Commons / Flickr.",
-    "source": "https://commons.wikimedia.org/wiki/File:Wilson_Park_Fountain_Night_-_Flickr_-_KE4SFQ.jpg",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    "src": "images/wilson-park-fountain-kaleb-bray-spring-2026.webp",
+    "alt": "Wilson Park fountain operating in spring, with a tree-lined walkway in the foreground and a church steeple in the distance, Florence, Alabama.",
+    "caption": "Wilson Park fountain, Florence, Alabama, spring 2026.",
+    "credit": "Photograph by Kaleb Bray.",
+    "source": "images/wilson-park-fountain-kaleb-bray-spring-2026.webp",
+    "license": "Published with the photographer's permission"
   },
   "florence-first-presbyterian": {
     "src": "https://tile.loc.gov/storage-services/service/pnp/highsm/08800/08893v.jpg",
