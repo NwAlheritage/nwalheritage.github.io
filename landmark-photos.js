@@ -36,6 +36,14 @@ const photos = {
     "source": "https://www.loc.gov/item/2010640706/",
     "license": "No known restrictions on publication"
   },
+  "florence-first-baptist": {
+    "src": "images/first-baptist-church-florence-kaleb-bray-2025.png",
+    "alt": "Black-and-white architectural illustration of the present First Baptist Church sanctuary in Florence, including its brick facade, entrances and steeple.",
+    "caption": "First Baptist Church, Florence. Original architectural illustration of the current sanctuary, 2025 (not a historical photograph).",
+    "credit": "Artwork by Kaleb Bray. Still from the artist's drawing time-lapse.",
+    "source": "images/first-baptist-church-florence-kaleb-bray-2025.png",
+    "license": "Published with the artist's permission"
+  },
   "florence-trinity-episcopal": {
     "src": "images/trinity-episcopal-kaleb-bray-2024.jpeg",
     "alt": "Front entrance and brick bell tower of Trinity Episcopal Church in Florence, Alabama.",
