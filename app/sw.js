@@ -1,6 +1,6 @@
-const version='nwal-app-1';
+const version='nwal-app-2';
 const shell=['./','index.html','app.js','style.css','cover.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
-const reading=['journal','architecture','documents','lost-landmarks','muscle-shoals','sheffield','tuscumbia'].map(n=>'../'+n+'.html').concat('../images/sheffield-station-dale-proctor-1989.jpg');
+const reading=['journal','architecture','documents','lost-landmarks','muscle-shoals','sheffield','tuscumbia','belgreen'].map(n=>'../'+n+'.html').concat('../images/sheffield-station-dale-proctor-1989.jpg','../images/belgreen-first-day-kaleb-bray.webp','../images/belgreen-graduation-bray-2018.jpg');
 const allowed=new Set([...shell,...reading].map(p=>new URL(p,self.location).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);await c.addAll(shell);
