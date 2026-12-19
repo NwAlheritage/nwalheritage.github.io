@@ -14,3 +14,7 @@ Complete this timeline review as part of the same content update, not as a separ
 ## Separate editorial collections
 
 Keep the researched historical articles in `journal.html` (The Heritage Journal). Publish first-person memories, interviews, and family histories as contributor stories in `people.html` (The People Who Made Us), using a unique `section.article[id]` and optional `data-town` attribute for each story. Link relevant stories from community pages, but do not include them in the Journal article index. Keep the website navigation and separate People view in the mobile app synchronized, preserve previously shared deep links and saved story IDs, and revisit the regional timeline using the rule above.
+
+## Community heritage maps
+
+Every new community profile must include an interactive landmark map in `heritage-maps.html`, with a clear link from the community page, the app's community reader, and the relevant homepage collection. Review existing community maps whenever new landmarks are documented. Use sourced geographic coordinates, distinguish surviving structures, historic markers, approximate districts and lost sites, link records and sources, and never guess a building's footprint. Preserve the Florence From Above research page and its separate photograph rights/identification restrictions. Apply the required regional timeline review and verify the live maps and app links after publication.
