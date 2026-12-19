@@ -1,4 +1,4 @@
-const release='8';
+const release='9';
 const version='nwal-app-'+release;
 const root=new URL('./',self.location.href);
 const shell=['./','index.html','app.js','app.js?v='+release,'style.css','style.css?v='+release,'cover.webp','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];

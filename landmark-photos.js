@@ -141,6 +141,14 @@ const photos = {
     "source": "https://www.loc.gov/item/2010640252/",
     "license": "No known restrictions on publication"
   },
+  "belgreen-old-town": {
+    "src": "images/belgreen-historical-marker-kaleb-bray.jpeg",
+    "alt": "Alabama Historical Commission Town of Belgreen historical marker describing the former Franklin County seat.",
+    "caption": "Town of Belgreen historical marker, erected in 2022. Photograph date not recorded.",
+    "credit": "Photograph by Kaleb Bray.",
+    "source": "images/belgreen-historical-marker-kaleb-bray.jpeg",
+    "license": "Published with the photographer's permission"
+  },
   "belgreen-school": {
     "src": "images/belgreen-graduation-bray-2018.jpg",
     "alt": "Kaleb Bray with Dianna and Hal Bray outside the John R. Guin Memorial Auditorium.",
@@ -155,9 +163,9 @@ window.renderHeritageLandmarkPhoto=function(id,title){
  const entry=photos[id];
  if(!entry){const block=document.createElement('div');block.className='landmark-photo-request';const t=document.createElement('strong');t.textContent='Photograph sought';const p=document.createElement('p');p.textContent='We are looking for an image of this landmark that we have permission to publish. ';p.append(link('Contribute a photograph','mailto:northwestalabamaheritage@gmail.com?subject='+encodeURIComponent('Landmark photograph: '+title)));block.append(t,p);return block;}
  const figure=document.createElement('figure');figure.className='landmark-photo';
- const a=link('',entry.source);a.className='landmark-photo-image';a.setAttribute('aria-label','View source photograph: '+entry.alt);
+ const a=link('',entry.source);a.className='landmark-photo-image';a.setAttribute('aria-label','View source image: '+entry.alt);
  const img=document.createElement('img');img.alt=entry.alt;img.decoding='async';img.referrerPolicy='no-referrer';img.src=entry.src;
- img.addEventListener('error',()=>{a.replaceChildren(document.createTextNode('Photograph unavailable right now. View the source record.'));a.classList.add('photo-unavailable');},{once:true});
+ img.addEventListener('error',()=>{a.replaceChildren(document.createTextNode('Image unavailable right now. View the source record.'));a.classList.add('photo-unavailable');},{once:true});
  a.append(img);const caption=document.createElement('figcaption');const titleText=document.createElement('strong');titleText.textContent=entry.caption;const credit=document.createElement('span');credit.textContent=entry.credit;const rights=document.createElement('span');if(entry.licenseUrl)rights.append(link(entry.license,entry.licenseUrl));else rights.textContent=entry.license;rights.append(document.createTextNode(' | '),link('Source record',entry.source));caption.append(titleText,credit,rights);figure.append(a,caption);return figure;
 };
 })();
