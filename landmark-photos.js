@@ -28,6 +28,14 @@ const photos = {
     "source": "https://www.loc.gov/item/2010640706/",
     "license": "No known restrictions on publication"
   },
+  "florence-trinity-episcopal": {
+    "src": "images/trinity-episcopal-kaleb-bray-2024.jpeg",
+    "alt": "Front entrance and brick bell tower of Trinity Episcopal Church in Florence, Alabama.",
+    "caption": "Trinity Episcopal Church in Florence, Alabama, 2024.",
+    "credit": "Photograph by Kaleb Bray.",
+    "source": "images/trinity-episcopal-kaleb-bray-2024.jpeg",
+    "license": "Published with the photographer's permission"
+  },
   "florence-federal-building": {
     "src": "https://tile.loc.gov/storage-services/service/pnp/highsm/08700/08702v.jpg",
     "alt": "Florence's historic federal post office, photographed in 2010.",
