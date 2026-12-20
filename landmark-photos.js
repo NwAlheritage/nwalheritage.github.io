@@ -2,6 +2,14 @@
 (function(){
 'use strict';
 const photos = {
+  "florence-medical-arts": {
+      "src": "images/sannoner-medical-arts-kaleb-bray.jpeg",
+      "alt": "Front elevation of the surviving Medical Arts Building, with cream stucco, a prominent red tile roof, arched windows and an ornate balcony.",
+      "caption": "Medical Arts Building, Florence, Alabama, circa spring 2024 (estimated).",
+      "credit": "Photograph by Kaleb Bray.",
+      "source": "images/sannoner-medical-arts-kaleb-bray.jpeg",
+      "license": "Published with the photographer's permission"
+  },
   "florence-courthouse": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Lauderdale_County_Courthouse_in_Florence%2C_Alabama.JPG/960px-Lauderdale_County_Courthouse_in_Florence%2C_Alabama.JPG",
     "alt": "Lauderdale County Courthouse, September 3, 2012.",
