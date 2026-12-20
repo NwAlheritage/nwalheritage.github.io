@@ -3,9 +3,44 @@
 
 .article-index{margin:18px 0 4px;padding:0;border:1px solid var(--line);background:var(--white)}.article-index>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:15px 20px;background:var(--green);color:var(--paper);font:bold 14px/1.5 Arial,sans-serif}.article-index>summary::-webkit-details-marker{display:none}.article-index>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex-shrink:0;margin-right:4px}.article-index[open]>summary::after{transform:rotate(225deg)}.article-index>summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.article-index-panel{padding:15px 18px 10px}.article-index-search{margin-bottom:10px}.article-index-search label{color:var(--green);font-size:12px}.article-index-search input{background:var(--paper);border:1px solid var(--line);min-height:44px}.article-index-list{list-style:none;margin:0;padding:0;max-height:min(50vh,24rem);overflow-y:auto;overscroll-behavior:contain}.article-index-list li[hidden],.article-index-search[hidden],.article-index-empty[hidden]{display:none}.article-index-list li+li{border-top:1px solid var(--line)}.article-index-list a{display:block;padding:10px 6px;color:var(--green);text-decoration:none;font-size:16px;line-height:1.5;overflow-wrap:anywhere}.article-index-list a:hover,.article-index-list a:focus-visible{text-decoration:underline;text-underline-offset:3px;background:var(--paper)}.article-index-list a:focus-visible{outline-offset:-3px}.article .article-index-empty{font:14px/1.5 Arial,sans-serif;color:var(--muted);margin:10px 6px 6px}
 #remembering-belgreen figure{margin:1.8em auto 2.4em}#remembering-belgreen figure:first-of-type{max-width:460px}#remembering-belgreen img{display:block;width:100%;height:auto;cursor:zoom-in}#remembering-belgreen figcaption,.article .bel-by{font:16px/1.55 Georgia,serif;color:var(--muted);margin-top:.65em}#remembering-belgreen h3{font:normal clamp(26px,4vw,34px)/1.2 Georgia,serif;color:var(--green);margin:1.5em 0 .45em}#remembering-belgreen p a{text-decoration:underline}</style>
-<style>.people-intro{max-width:760px;margin:32px auto 0}.story-preview{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:24px;align-items:center;background:var(--white);border:1px solid var(--line);padding:18px;margin:24px 0}.story-preview img{display:block;width:100%;height:220px;object-fit:contain;background:#eee8d8}.story-preview h3{margin:6px 0 12px;color:var(--green)}.story-preview a{text-underline-offset:4px}.people-intro .button.secondary{margin-left:8px}#remembering-belgreen{scroll-margin-top:16px}#remembering-belgreen .bel-by{margin-top:15px}@media(max-width:540px){.story-preview{grid-template-columns:1fr;gap:12px}.story-preview img{height:auto;max-height:280px}.people-intro .button.secondary{margin:8px 0 0}}</style></head>
-<body><div class="topline"></div><header class="wrap"><h1>The Northwest Alabama Heritage Project</h1><p class="motto">Preserving Our Past. Connecting Our Present.</p><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="index.html#communities">Communities</a><a href="index.html#archive">Archives</a><a href="journal.html">The Heritage Journal</a><a href="people.html" aria-current="page">The People Who Made Us</a><a href="index.html#submit">Share Your Story</a><a href="policies.html">Policies</a></nav></header>
-<main class="wrap"><div class="people-intro"><h2>The People Who Made Us</h2><p>First-person memories, family histories, and the stories of the people who have shaped our communities. Every life is worth remembering. These stories are shared in the contributors' own voices and with their permission.</p>
+<style>.people-intro{max-width:760px;margin:32px auto 0}.story-preview{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:24px;align-items:center;background:var(--white);border:1px solid var(--line);padding:18px;margin:24px 0}.story-preview img{display:block;width:100%;height:220px;object-fit:contain;background:#eee8d8}.story-preview h3{margin:6px 0 12px;color:var(--green)}.story-preview a{text-underline-offset:4px}.people-intro .button.secondary{margin-left:8px}#remembering-belgreen{scroll-margin-top:16px}#remembering-belgreen .bel-by{margin-top:15px}@media(max-width:540px){.story-preview{grid-template-columns:1fr;gap:12px}.story-preview img{height:auto;max-height:280px}.people-intro .button.secondary{margin:8px 0 0}}</style><link rel="stylesheet" href="heritage.css">
+<script src="heritage.js" defer></script>
+</head>
+<body class="page-people">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead" id="home">
+<div class="site-frame mast-row">
+<details class="site-menu"><summary aria-label="Website menu"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<nav aria-label="More pages"><a href="index.html#communities">Our communities</a>
+<a href="heritage-maps.html">Heritage maps</a>
+<a href="architecture.html">Historic architecture</a>
+<a href="documents.html">Photographs and documents</a>
+<a href="lost-landmarks.html">Lost landmarks</a>
+<a href="journal.html">The Heritage Journal</a>
+<a href="people.html">The People Who Made Us</a>
+<a href="journal.html#timeline">Regional timeline</a>
+<a href="index.html#submit">Share your story</a>
+<a href="index.html#about">About the project</a>
+<a href="policies.html">Project policies</a>
+<a href="index.html#install-app">Get the web app</a></nav></details>
+<a class="identity" href="index.html" aria-label="Northwest Alabama Heritage Project home">
+<span class="gilt" aria-hidden="true"><i></i></span><svg class="portico" viewBox="0 0 100 72" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M9 23 50 4 91 23ZM14 27H86M19 31H81M12 60H88M8 65H92M4 70H96"/><path d="M23 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM39 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM55 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM71 32h9v4h-2v20h2v4h-9v-4h2V36h-2Z"/></svg><span class="gilt" aria-hidden="true"><i></i></span><span class="identity-words"><span>Northwest Alabama</span>Heritage Project</span></a>
+<h1 class="visually-hidden">The Northwest Alabama Heritage Project</h1>
+<nav class="primary" aria-label="Main navigation"><a href="index.html"><svg class="portico" viewBox="0 0 100 72" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M9 23 50 4 91 23ZM14 27H86M19 31H81M12 60H88M8 65H92M4 70H96"/><path d="M23 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM39 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM55 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM71 32h9v4h-2v20h2v4h-9v-4h2V36h-2Z"/></svg><span>Explore</span></a>
+<a href="index.html#archive"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M2 4h20v4H2zM4 8v12h16V8M9 12h6"/></svg><span>Archives</span></a>
+<a href="journal.html"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg><span>Journal</span></a>
+<a href="people.html" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2 20v-1c0-3 3-5 7-5s7 2 7 5v1H2Zm13-15a3 3 0 0 1 0 6m3 3q4 1 4 6h-3"/></svg><span>People</span></a>
+<a href="journal.html#timeline"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v7H7"/></svg><span>Timeline</span></a></nav>
+<div class="mast-actions"><button type="button" class="lookup" hidden aria-label="Search the collection" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 6 6"/></svg></button>
+<a class="contribute" href="index.html#submit">Share your story</a></div>
+</div>
+</header>
+<dialog id="finder" aria-labelledby="finder-title">
+<div class="finder-head"><h2 id="finder-title">Search the collection</h2><form method="dialog"><button aria-label="Close search"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form></div>
+<label class="lookup-field"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.25"/><path d="m15.5 15.5 6 6"/></svg><input type="search" autocomplete="off" aria-label="Search the collection" placeholder="Try Belgreen or railroad" autofocus></label>
+<p role="status" class="finder-count"></p><div class="finder-results"></div>
+</dialog>
+<main class="wrap" id="main"><div class="people-intro"><h2>The People Who Made Us</h2><p>First-person memories, family histories, and the stories of the people who have shaped our communities. Every life is worth remembering. These stories are shared in the contributors' own voices and with their permission.</p>
 <article class="story-preview"><a href="#remembering-belgreen"><img src="images/belgreen-first-day-kaleb-bray.webp" alt="Kaleb Bray's drawing of himself and his grandmother walking toward Belgreen School." width="994" height="1536"></a><div><div class="meta">Belgreen, Franklin County | Kaleb Bray</div><h3><a href="#remembering-belgreen">Remembering Belgreen: The Place That Helped Raise Me</a></h3><p>A grandson remembers his childhood at Belgreen School and the two people who raised him.</p><a class="plainlink" href="#remembering-belgreen">Read the story</a></div></article><p><a class="button" href="index.html#submit">Share your story</a></p></div>
 <section class="article" id="remembering-belgreen" data-town="Belgreen">
 <div class="eyebrow">The People Who Made Us</div>
@@ -93,5 +128,15 @@
 <p>I’d love to hear what you remember.</p>
 <p><a href="index.html#submit">Share your story with The People Who Made Us</a></p>
 </section>
-</main><footer class="wrap"><a href="index.html">Return home</a> <a href="journal.html">The Heritage Journal</a></footer>
+</main>
+<footer class="site-end"><div class="site-frame">
+<div class="foot-name"><svg class="portico" viewBox="0 0 100 72" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><path d="M9 23 50 4 91 23ZM14 27H86M19 31H81M12 60H88M8 65H92M4 70H96"/><path d="M23 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM39 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM55 32h9v4h-2v20h2v4h-9v-4h2V36h-2ZM71 32h9v4h-2v20h2v4h-9v-4h2V36h-2Z"/></svg><span>The Northwest Alabama Heritage Project<small>Established 2026</small></span></div>
+<nav aria-label="About the project"><a href="index.html#communities">Communities</a>
+<a href="index.html#submit">Share your story</a>
+<a href="index.html#about">About</a>
+<a href="policies.html">Policies</a>
+<a href="policies.html#privacy">Privacy</a>
+<a href="index.html#install-app">Get the web app</a></nav>
+<div class="foot-base"><a href="mailto:northwestalabamaheritage@gmail.com">northwestalabamaheritage@gmail.com</a><a href="#home">Back to top</a></div>
+</div></footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dd16863bca124a978cad695af4e18fa4"}'></script><!-- End Cloudflare Web Analytics --></body></html>
