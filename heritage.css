@@ -146,7 +146,7 @@ html:has(dialog[open]){overflow:hidden}
 .map-pill{gap:9px;margin-left:auto;font:600 16px/1.1 var(--sans);padding:10px 19px;background:var(--paper);border:1px solid #ad966c;border-radius:28px;text-decoration:none}
 .site-frame .map-pill{color:var(--forest)}
 .map-pill:hover{background:#efe6cf}
-.town-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(13px,1.4vw,20px)}
+.town-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.4vw,20px)}
 .town{position:relative;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;border-radius:15px;background:var(--forest);padding:clamp(14px,1.45vw,22px);min-height:clamp(188px,16.6vw,236px);text-decoration:none;box-shadow:0 3px 9px #231f131a}
 .town img{z-index:-3;transition:transform .45s ease;filter:saturate(.88)}
 .town[data-town=florence] img{object-position:50% 64%}
@@ -201,14 +201,14 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:1020px){
  .town-row{grid-template-columns:repeat(6,1fr)}
  .town{grid-column:span 2;min-height:184px;padding:19px}
- .town:nth-child(n+4){grid-column:span 3}
+ .town:nth-child(n+4){grid-column:span 2}
 }
 @media(max-width:760px){
  .page-index .two,.page-index .journal,.album{grid-template-columns:1fr;gap:28px}
  .page-index .community-spotlight{padding:14px;gap:8px}
  .town-row{grid-template-columns:1fr 1fr;gap:13px}
  .town,.town:nth-child(n+4){grid-column:auto;min-height:clamp(150px,38vw,222px);padding:14px}
- .town:last-child{grid-column:span 2}
+ .town:last-child:nth-child(odd){grid-column:span 2}
  .town:last-child img{object-position:50% 54%}
  .town strong{font-size:clamp(18px,5.4vw,27px)}
  .town small{margin-top:5px;font-size:12px}
@@ -251,14 +251,14 @@ html:has(dialog[open]){overflow:hidden}
 }
 
 /* Community histories and archive readers */
-:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-heritage-maps,.page-florence-from-above,.page-policies,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen) main {
+:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-heritage-maps,.page-florence-from-above,.page-policies,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay) main {
   --print-shadow: 0 3px 9px rgb(62 45 19 / 9%);
   --mount: 1px solid rgb(120 84 33 / 28%);
   --green: var(--forest);
   --white: var(--paper);
   --muted: #50594f;
 }
-:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-heritage-maps,.page-florence-from-above,.page-policies,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen) main :is(h1,h2,h3) {
+:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-heritage-maps,.page-florence-from-above,.page-policies,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay) main :is(h1,h2,h3) {
   font-family: var(--serif);
   letter-spacing: -.024em;
   font-weight: 700;
@@ -266,7 +266,7 @@ html:has(dialog[open]){overflow:hidden}
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-heritage-maps,.page-florence-from-above,.page-policies,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen) main :is(.eyebrow,.community-facts dt,.document-grid h4) {
+:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-heritage-maps,.page-florence-from-above,.page-policies,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay) main :is(.eyebrow,.community-facts dt,.document-grid h4) {
   color: var(--gold);
   font: 700 .73rem/1.5 var(--sans);
   letter-spacing: .14em;
@@ -282,17 +282,17 @@ html:has(dialog[open]){overflow:hidden}
   font: clamp(1.08rem,1.6vw,1.25rem)/1.53 var(--serif);
   max-width: 68ch;
 }
-:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen) :is(.breadcrumbs,.community-breadcrumb) {
+:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay) :is(.breadcrumbs,.community-breadcrumb) {
   font: 500 .83rem/1.5 var(--sans);
   color: var(--muted);
   margin-bottom: 1.25rem;
 }
-:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen) main a {
+:is(.page-architecture,.page-lost-landmarks,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay) main a {
   text-underline-offset: .2em;
   overflow-wrap: anywhere;
 }
 /* App-style filters and jump links. Keep wrapped links reachable at large sizes. */
-:is(.page-architecture,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-policies,.page-florence-from-above,.page-heritage-maps) main :is(.city-nav a,.doc-links a,.community-tabs a,.community-list a,.town-nav a,.tabs button,.button) {
+:is(.page-architecture,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay,.page-policies,.page-florence-from-above,.page-heritage-maps) main :is(.city-nav a,.doc-links a,.community-tabs a,.community-list a,.town-nav a,.tabs button,.button) {
   background: var(--paper);
   color: var(--forest);
   border: var(--mount);
@@ -307,30 +307,30 @@ html:has(dialog[open]){overflow:hidden}
   text-align: center;
   max-width: 100%;
 }
-:is(.page-architecture,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-policies,.page-florence-from-above,.page-heritage-maps) main :is(.city-nav a,.doc-links a,.community-tabs a,.community-list a,.town-nav a,.tabs button,.button):is(:hover,[aria-pressed=true],[aria-current=page],.primary) {
+:is(.page-architecture,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay,.page-policies,.page-florence-from-above,.page-heritage-maps) main :is(.city-nav a,.doc-links a,.community-tabs a,.community-list a,.town-nav a,.tabs button,.button):is(:hover,[aria-pressed=true],[aria-current=page],.primary) {
   background: var(--forest);
   color: var(--paper);
   border-color: var(--forest);
 }
 /* Town covers keep original image proportions, captions, credits and source links. */
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main :is(.community-hero,.band) {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main :is(.community-hero,.band) {
   background: linear-gradient(130deg,#2c5141,var(--forest) 65%);
   color: var(--paper);
   border-bottom: 3px solid var(--brass);
   outline: 1px solid rgb(232 196 130 / 45%);
   outline-offset: -9px;
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main :is(.community-hero,.band) :is(h1,h2,blockquote) {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main :is(.community-hero,.band) :is(h1,h2,blockquote) {
   color: var(--paper);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main :is(.community-hero,.band) .eyebrow {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main :is(.community-hero,.band) .eyebrow {
   color: var(--brass);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main .community-hero h2 {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main .community-hero h2 {
   font-size: clamp(2.4rem,5.2vw,4.7rem);
   letter-spacing: -.04em;
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-hero figure {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-hero figure {
   min-width: 0;
   margin: clamp(1.3rem,3vw,2.5rem);
   padding: .5rem;
@@ -338,36 +338,36 @@ html:has(dialog[open]){overflow:hidden}
   align-self: center;
   box-shadow: 0 4px 14px rgb(0 0 0 / 14%);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-hero figcaption {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-hero figcaption {
   font: .83rem/1.48 var(--sans);
   color: var(--ink);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main .button.light:hover {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) main .button.light:hover {
   background: var(--brass);
   color: var(--ink);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) :is(.community-hero,.band) :is(.button.light, .button.light:hover) {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) :is(.community-hero,.band) :is(.button.light, .button.light:hover) {
   margin-right: .25rem;
   margin-top: .5rem;
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-facts dd {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-facts dd {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-tabs {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-tabs {
   gap: .5rem;
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .reading p {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .reading p {
   max-width: 68ch;
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) :is(.archive-photo,.side-panel,.related .card) {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) :is(.archive-photo,.side-panel,.related .card) {
   border: var(--mount);
   box-shadow: var(--print-shadow);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .side-panel {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .side-panel {
   border-top: 3px solid var(--brass);
 }
-:is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .milestones strong {
+:is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .milestones strong {
   color: var(--gold);
   font: 700 1.05rem/1.4 var(--serif);
 }
@@ -494,22 +494,22 @@ html:has(dialog[open]){overflow:hidden}
   font-size: clamp(1.8rem,3.4vw,2.2rem);
 }
 @media (max-width: 760px) {
-  :is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-hero figure {
+  :is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-hero figure {
     margin-top: 0;
   }
-  :is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-facts div {
+  :is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-facts div {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
     padding: .8rem .95rem;
   }
-  :is(.page-belgreen,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-facts dd {
+  :is(.page-belgreen,.page-red-bay,.page-sheffield,.page-tuscumbia,.page-muscle-shoals) .community-facts dd {
     margin: 0;
     font-size: 1.06rem;
     text-align: right;
   }
-  :is(.page-architecture,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-policies) main :is(.city-nav a,.doc-links a,.community-tabs a,.community-list a) {
+  :is(.page-architecture,.page-documents,.page-sheffield,.page-tuscumbia,.page-muscle-shoals,.page-belgreen,.page-red-bay,.page-policies) main :is(.city-nav a,.doc-links a,.community-tabs a,.community-list a) {
     padding: .55rem .8rem;
     font-size: .84rem;
   }

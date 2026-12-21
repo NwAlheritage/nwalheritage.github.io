@@ -20,12 +20,12 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e
 function install(){if(installer){installer.prompt();installer=null;modal.close();return}
 popup('<h2>Install Heritage</h2><p><b>iPhone or iPad</b><br>Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p><p><b>Android</b><br>Open this page in Chrome. Tap the three dots, then Add to Home screen or Install app.</p><p>On a computer, look for the install option in your browser menu.</p>')}
 const records=new Map(),add=o=>records.set(o.id,o),all=()=>Array.from(records.values());
-const towns=['Florence','Muscle Shoals','Sheffield','Tuscumbia','Belgreen'];
+const towns=['Florence','Muscle Shoals','Sheffield','Tuscumbia','Belgreen','Red Bay'];
 const communityFile=t=>t==='Florence'?'journal.html#florence':slug(t)+'.html';
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
 const txt=(el,s)=>el.querySelector(s)?.textContent.trim()||'';
 const cover={id:'downtown',title:'Downtown Florence',type:'Photographs',town:'Florence',date:'Circa 1940s',img:'cover.webp',source:'index.html',html:'<figure><img src="cover.webp" alt="Pedestrians, storefronts and automobiles in downtown Florence"><figcaption>Downtown Florence, circa 1940s. Copy held by the Florence-Lauderdale Public Library. Photographer unknown.</figcaption></figure>'};add(cover);
-const routes={'journal.html#timeline':'timeline','journal.html#florence':'florence','architecture.html':'archives','journal.html':'journal','people.html':'people','journal.html#remembering-belgreen':'article-remembering-belgreen','documents.html':'archives','lost-landmarks.html':'archives'};
+const routes={'red-bay.html#history':'red-bay','red-bay.html#railroad':'red-bay','red-bay.html#trees':'red-bay','red-bay.html#hotel':'hotel-red-bay','journal.html#timeline':'timeline','journal.html#florence':'florence','architecture.html':'archives','journal.html':'journal','people.html':'people','journal.html#remembering-belgreen':'article-remembering-belgreen','documents.html':'archives','lost-landmarks.html':'archives'};
 let timeline='',failures=[];
 function clean(el,file){
  const copy=el.cloneNode(true);
