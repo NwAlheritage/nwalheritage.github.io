@@ -26,6 +26,14 @@
 @media(max-width:760px){.install-panel{grid-template-columns:1fr}.install-intro .app-icon{width:64px;height:64px}.install-intro .button{width:100%;text-align:center}}
 </style>
 <link rel="stylesheet" href="heritage.css">
+<style>
+.christmas-guide{margin-block:clamp(20px,3vw,36px);padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-top:3px solid #923e3f;border-radius:10px;background:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 28px;text-align:left}
+.christmas-guide :is(h2,h3){font:600 clamp(1.55rem,3vw,2.1rem)/1.16 var(--serif);color:var(--forest);margin:0 0 7px;letter-spacing:-.018em}
+.christmas-guide p{margin:0;font-size:clamp(1rem,2vw,1.1rem);line-height:1.5;color:var(--ink)}
+.christmas-guide .guide-download{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:var(--forest);color:var(--paper);border-radius:24px;font:600 15px/1.3 var(--sans);text-align:center;text-decoration:none}
+.christmas-guide .guide-download:hover{background:#34593f}
+@media(max-width:650px){.christmas-guide{grid-template-columns:minmax(0,1fr);gap:15px}.christmas-guide .guide-download{justify-self:start;width:100%}}
+</style>
 <script src="heritage.js?v=20261220" defer></script>
 </head>
 <body class="page-index">
@@ -121,6 +129,11 @@
   ]
 ]</script>
 <div class="site-frame">
+<aside class="christmas-guide" id="christmas-at-the-table" aria-labelledby="christmas-guide-title">
+<div><h2 id="christmas-guide-title">Christmas at the Table</h2>
+<p>This Christmas, gather the people you love and discover the stories that made your family. Our free, one-page conversation guide offers 15 questions to help preserve memories for generations to come.</p></div>
+<a class="guide-download" href="resources/christmas-at-the-table.pdf" download="Christmas_at_the_Table_Family_History_Guide.pdf">Download free guide (PDF)</a>
+</aside>
 <section id="communities">
     <div class="spread-title"><h2>Our communities</h2><span class="gilt" aria-hidden="true"><i></i></span>
         <a class="map-pill" href="heritage-maps.html"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3V6ZM8 3v15M16 6v15"/></svg><span>Maps</span></a>
