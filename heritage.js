@@ -236,6 +236,7 @@
     ["journal.html#harrison-fountain", "A Piece of Italy in Florence, Alabama: The Story of Harrison Fountain", "Heritage Journal", "UNA plaza University North Alabama 2002 2016 2019 2020 2021 marble Italian"],
     ["journal.html#sannoner-medical-arts", "A Century on North Court Street: The Sannoner Medical Arts Building", "Heritage Journal", "Florence 1926 1927 1976 2026 steel skeleton steel frame Lloyd Maffett Spanish Revival medical offices historic postcard 409 North Court Street"],
     ["architecture.html#sannoner-medical-arts", "Sannoner Medical Arts Building", "Historic Architecture", "Florence Spanish Revival Lloyd Maffett 1926 postcard Kaleb Bray"],
+    ["journal.html#mcfarland-bottoms", "Before McFarland Park Took Shape", "Heritage Journal", "Florence McFarland Bottoms Tennessee River riverfront floodplain TVA park golf course 1967 1972"],
     ["journal.html#florence-from-above", "Florence From Above: A Downtown Aerial View", "Heritage Journal", "photograph courthouse Methodist 1965 1960s Wilson Park"],
     ["people.html#remembering-belgreen", "Remembering Belgreen: The Place That Helped Raise Me", "People", "Kaleb Bray Nanny Papaw Hal Dianna grandmother grandparents Bonnie Manley Guin school graduation 2018 Franklin County"],
     ["florence-from-above.html", "Florence From Above", "Interactive map", "aerial history research photograph downtown 1965 1960s"],
