@@ -2,6 +2,43 @@
 (function(){
 'use strict';
 const photos = {
+"decatur-old-state-bank": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/7/72/Old_State_Bank_Decatur_July_2010_01.jpg",
+    "alt": "Greek Revival Old State Bank with columns.",
+    "caption": "Old State Bank, July 2010.",
+    "credit": "Chris Pruitt, Wikimedia Commons.",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_State_Bank_Decatur_July_2010_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "decatur-union-depot": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Southern_Railway_Depot_Decatur_July_2010_02.jpg",
+    "alt": "Historic railroad depot in Decatur.",
+    "caption": "Southern Railway Depot, July 2010.",
+    "credit": "Chris Pruitt, Wikimedia Commons.",
+    "source": "https://commons.wikimedia.org/wiki/File:Southern_Railway_Depot_Decatur_July_2010_02.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "decatur-princess-theatre": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/33/Princess_Theatre_July_2010_01.jpg",
+    "alt": "Art Deco facade of the Princess Theatre.",
+    "caption": "Princess Theatre, July 2010.",
+    "credit": "Chris Pruitt, Wikimedia Commons.",
+    "source": "https://commons.wikimedia.org/wiki/File:Princess_Theatre_July_2010_01.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "decatur-delano-park": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/Delano_Park_Rose_Garden_June_2013.jpg",
+    "alt": "Rose garden at Delano Park.",
+    "caption": "Related view: Delano Park Rose Garden, June 2013; not the marker itself.",
+    "credit": "Chris Pruitt, Wikimedia Commons.",
+    "source": "https://commons.wikimedia.org/wiki/File:Delano_Park_Rose_Garden_June_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+
   "florence-medical-arts": {
       "src": "images/sannoner-medical-arts-kaleb-bray.jpeg",
       "alt": "Front elevation of the surviving Medical Arts Building, with cream stucco, a prominent red tile roof, arched windows and an ornate balcony.",
